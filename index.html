@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-cyber-mode="midnight-cyan" data-view-mode="compact">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Jeell Mehta</title>
+  <meta name="theme-color" content="#38bdf8" id="themeColorMeta" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Personal Links" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" data-cloud-icon="logos/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="256x256" data-cloud-icon="logos/title-logo.png" />
+  <link rel="shortcut icon" type="image/png" data-cloud-icon="logos/title-logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" data-cloud-icon="logos/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=26" />
+</head>
+<body class="is-preloading">
+  <!-- Aesthetic Preloader Screen -->
+  <div class="app-preloader" id="appPreloader" role="status" aria-live="polite" aria-label="Loading Jeell Web">
+    <div class="preloader-backdrop" aria-hidden="true">
+      <div class="preloader-glow"></div>
+      <div class="preloader-grid"></div>
+      <div class="preloader-corner preloader-corner--tl"></div>
+      <div class="preloader-corner preloader-corner--tr"></div>
+      <div class="preloader-corner preloader-corner--bl"></div>
+      <div class="preloader-corner preloader-corner--br"></div>
+    </div>
+
+    <div class="preloader-stage">
+      <div class="preloader-emblem" aria-hidden="true">
+        <svg class="preloader-ring preloader-ring--outer" viewBox="0 0 160 160" fill="none">
+          <circle cx="80" cy="80" r="72" stroke="currentColor" stroke-width="1" stroke-dasharray="3 9" opacity="0.45" />
+          <circle cx="80" cy="80" r="64" stroke="url(#preloaderRingGrad)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="95 310" />
+          <defs>
+            <linearGradient id="preloaderRingGrad" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0" />
+              <stop offset="65%" stop-color="var(--accent)" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="var(--accent-2)" stop-opacity="1" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <svg class="preloader-ring preloader-ring--inner" viewBox="0 0 160 160" fill="none">
+          <circle cx="80" cy="80" r="52" stroke="currentColor" stroke-width="0.9" stroke-dasharray="28 110 12 110" opacity="0.5" />
+          <circle class="preloader-orbit-dot" cx="80" cy="28" r="2.6" fill="var(--accent)" />
+        </svg>
+        <div class="preloader-core">
+          <span class="preloader-monogram">J</span>
+        </div>
+      </div>
+
+      <div class="preloader-brand">
+        <h1 class="preloader-title">Jeell <span class="preloader-title-accent">Web</span></h1>
+        <p class="preloader-eyebrow">Cyber Deck Workspace</p>
+      </div>
+
+      <div class="preloader-progress-wrap">
+        <div class="preloader-progress-track">
+          <div class="preloader-progress-fill" id="preloaderProgressFill"></div>
+        </div>
+        <div class="preloader-meta">
+          <span class="preloader-status" id="preloaderStatusText">Initializing workspace</span>
+          <span class="preloader-pct" id="preloaderPctText">00%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Background Layers -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="custom-wallpaper-layer" id="customWallpaperLayer"></div>
+    <div class="custom-wallpaper-dim" id="customWallpaperDim"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+    <canvas class="matrix-rain" id="matrixRain"></canvas>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Top Utility Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="action-chip-btn action-chip-btn--edit top-back-btn" id="topBackBtn" hidden aria-label="Back to Home Sections">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+          </svg>
+          Back
+        </button>
+        <div class="brand-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Jeell Web</span>
+          <span class="brand-mode-tag" id="brandModeTag">MIDNIGHT CYAN</span>
+        </div>
+        <span class="offline-pill" id="offlineStatusPill" hidden aria-live="polite">
+          <span class="offline-dot" aria-hidden="true"></span>
+          OFFLINE
+        </span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="topbar-tool-btn" id="openVisualSettingsBtn" title="Wallpaper & Matrix Rain Settings" aria-label="Wallpaper and Matrix Rain Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span class="topbar-tool-label">BG</span>
+        </button>
+        <div class="mode-switcher" role="group" aria-label="Cybersecurity theme mode">
+          <button type="button" class="mode-btn is-active" data-cyber-mode="midnight-cyan" title="Midnight Slate + Cyan — SOC Standard">
+            <span class="mode-dot mode-dot--cyan" aria-hidden="true"></span>
+            Cyan
+          </button>
+          <button type="button" class="mode-btn" data-cyber-mode="carbon-gold" title="Deep Carbon + Gold — Executive Deck">
+            <span class="mode-dot mode-dot--gold" aria-hidden="true"></span>
+            Gold
+          </button>
+        </div>
+        <div class="clocks-group">
+          <button
+            type="button"
+            class="weather-pill"
+            id="weatherPillBtn"
+            aria-label="Live weather details"
+            aria-haspopup="dialog"
+            aria-controls="weatherModal"
+            title="Loading live weather..."
+          >
+            <span class="weather-pill-icon" id="weatherPillIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+              </svg>
+            </span>
+            <span class="weather-pill-temp" id="weatherPillTemp">--°</span>
+            <span class="weather-pill-alert" id="weatherPillAlert" hidden>Rain</span>
+          </button>
+          <span class="live-clock" id="liveClock" aria-label="Current local time" title="Local system time">--:--:-- --</span>
+          <span class="live-clock live-clock--india" id="indiaClock" aria-label="Current India time (IST)" title="India Standard Time (IST)">--:--:-- --</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="main-content">
+    <section class="hero">
+      <div class="hero-kicker">Curated Directory &middot; Academic &amp; Vault</div>
+      <h1 class="hero-title">
+        Personal <span class="serif-accent">Links</span>
+      </h1>
+      <p class="hero-subtitle">
+        A private, synced workspace for your curated links, watchlists, credentials, and daily notes.
+      </p>
+
+      <!-- Search & Filter Controls -->
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Filter by name, service, or category..."
+            autocomplete="off"
+            aria-label="Filter items"
+          />
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Filter by category">
+          <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+            All <span class="pill-count">0</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="marksheet" role="tab" aria-selected="false">
+            Marksheets <span class="pill-count">5</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="github" role="tab" aria-selected="false">
+            GitHub Sites <span class="pill-count">6</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="learning" role="tab" aria-selected="false">
+            Personal Learning <span class="pill-count">5</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="google-ai" role="tab" aria-selected="false">
+            Google AI <span class="pill-count">5</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="indian-gov" role="tab" aria-selected="false">
+            Indian Government <span class="pill-count">4</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="other" role="tab" aria-selected="false">
+            Other Sites <span class="pill-count">9</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="linkedin" role="tab" aria-selected="false">
+            LinkedIn <span class="pill-count">0</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="movies" role="tab" aria-selected="false">
+            Movies <span class="pill-count">19</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="web-series" role="tab" aria-selected="false">
+            Web Series <span class="pill-count">2</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="password" role="tab" aria-selected="false">
+            Passwords <span class="pill-count">3</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="notes" role="tab" aria-selected="false">
+            Notes <span class="pill-count">0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pinned Quick Access Section -->
+    <section class="pinned-section" id="pinnedSection" hidden aria-label="Pinned Quick Access">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Favorites &amp; Quick Launch</span>
+          <h2 class="section-title"><span class="section-number">&#9733;</span> Pinned Links</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="pinnedHint">0 pinned links</span>
+        </div>
+      </div>
+      <div class="bento-grid" id="pinnedGrid"></div>
+    </section>
+
+    <!-- Recently Opened Section -->
+    <section class="recent-section" id="recentSection" hidden aria-label="Recently Opened Links">
+      <div class="section-header recent-section-header">
+        <div>
+          <span class="section-eyebrow">Quick Resume</span>
+          <h2 class="section-title"><span class="section-number">&#8634;</span> Recently Opened</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="recentHint">0 recent</span>
+          <button type="button" class="action-chip-btn" id="clearRecentBtn" title="Clear recently opened history">Clear</button>
+        </div>
+      </div>
+      <div class="recent-strip" id="recentStrip"></div>
+    </section>
+
+    <!-- Directory Index Section -->
+    <section class="index-section" id="indexSection" aria-label="Directory Index">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Quick Navigation</span>
+          <h2 class="section-title">Directory Index</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="indexSummary">10 sections</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit" id="toggleAddSectionBtn" aria-expanded="false" aria-controls="addSectionPanel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add Section
+          </button>
+          <button type="button" class="action-chip-btn" id="toggleFullIndexBtn" aria-expanded="false">
+            Show Full List
+          </button>
+        </div>
+      </div>
+
+      <div class="add-section-panel" id="addSectionPanel" hidden>
+        <div class="add-section-head">
+          <div>
+            <span class="section-eyebrow">New Directory Section</span>
+            <h3 class="add-section-title">Create Section</h3>
+          </div>
+          <button type="button" class="icon-btn" id="closeAddSectionPanelBtn" aria-label="Close add section panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <form id="addSectionForm" class="add-section-form">
+          <div class="add-section-grid">
+            <label class="field-group">
+              <span class="field-label">Section Name</span>
+              <input
+                type="text"
+                id="newSectionTitleInput"
+                class="modal-input"
+                placeholder="e.g. Cloud &amp; DevOps"
+                required
+              />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Eyebrow Tag (Optional)</span>
+              <input
+                type="text"
+                id="newSectionEyebrowInput"
+                class="modal-input"
+                placeholder="e.g. Tools &amp; Docs"
+              />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Default Badge (Optional)</span>
+              <input
+                type="text"
+                id="newSectionBadgeInput"
+                class="modal-input"
+                placeholder="e.g. Resource"
+              />
+            </label>
+          </div>
+
+          <div class="add-section-footer">
+            <span class="section-hint">Saved locally in your browser</span>
+            <div class="modal-footer-right">
+              <button type="button" class="secondary-btn" id="cancelAddSectionBtn">Cancel</button>
+              <button type="submit" class="save-btn">Create Section</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="index-grid" id="indexGrid"></div>
+      <div class="index-full-list" id="indexFullList" hidden></div>
+    </section>
+
+    <!-- Quick Notes & Checklist Section -->
+    <section class="notes-section" id="notesSection" aria-label="Quick Notes & Checklist">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Synced Scratchpad</span>
+          <h2 class="section-title">Quick Notes &amp; Checklist</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="notesHint">0 notes saved</span>
+        </div>
+      </div>
+
+      <div class="notes-card">
+        <form class="notes-add-form" id="notesAddForm">
+          <textarea
+            id="noteTextInput"
+            class="modal-input notes-add-textarea"
+            rows="2"
+            placeholder="Add exam date, links, or multi-line quick note... (Ctrl+Enter to add)"
+            aria-label="New quick note"
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" class="save-btn notes-add-btn">Add Note</button>
+        </form>
+        <ul class="notes-list" id="notesList"></ul>
+        <div class="empty-section-note" id="notesEmpty">
+          No notes yet &mdash; add exam dates, IDs, or checklist items above.
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Section Page Bar (shown when diverted to a section or search) -->
+    <div class="section-page-bar" id="sectionPageBar" hidden>
+      <button type="button" class="action-chip-btn action-chip-btn--edit back-home-btn" id="backToHomeBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"></path>
+        </svg>
+        Back to Sections
+      </button>
+      <span class="section-page-label" id="sectionPageLabel">SECTION 01</span>
+    </div>
+
+    <!-- Main Links Grid -->
+    <section class="university-section" id="universitySection" aria-label="Marksheets">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Academic &amp; Verification</span>
+          <h2 class="section-title"><span class="section-number">01</span> <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cloud-logo="logos/su.png" alt="Saurashtra University Logo" class="section-brand-logo" /> Marksheets</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="universityHint">5 official portal &amp; marksheet records</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="university">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="linksGrid"></div>
+    </section>
+
+    <!-- GitHub Sites Section -->
+    <section class="github-section" id="githubSection" aria-label="GitHub Sites">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Developer Tools &amp; Resources</span>
+          <h2 class="section-title"><span class="section-number">02</span> <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cloud-logo="logos/github.svg" alt="GitHub Logo" class="section-brand-logo section-brand-logo--github" /> GitHub Sites</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="githubHint">6 curated GitHub utilities &amp; repositories</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="github">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="githubGrid"></div>
+    </section>
+
+    <!-- Personal Learning Section -->
+    <section class="learning-section" id="learningSection" aria-label="Personal Learning">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Courses &amp; Roadmaps</span>
+          <h2 class="section-title"><span class="section-number">03</span> Personal Learning</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="learningHint">5 cybersecurity, AI &amp; Linux resources</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="learning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="learningGrid"></div>
+    </section>
+
+    <!-- Google AI & Labs Section -->
+    <section class="google-section" id="googleSection" aria-label="Google AI & Labs">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Experiments &amp; Workspace</span>
+          <h2 class="section-title"><span class="section-number">04</span> <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cloud-logo="logos/ai-studio.png" alt="Google AI Logo" class="section-brand-logo section-brand-logo--github" /> Google AI &amp; Labs</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="googleHint">5 AI studio, design &amp; Labs tools</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="google-ai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="googleGrid"></div>
+    </section>
+
+    <!-- Indian Government Section -->
+    <section class="gov-section" id="govSection" aria-label="Indian Government">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Citizen &amp; Travel Services</span>
+          <h2 class="section-title"><span class="section-number">05</span> <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cloud-logo="logos/india-gov.svg" alt="Indian Government Emblem" class="section-brand-logo" /> Indian Government</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="govHint">4 official telecom, aviation &amp; immigration portals</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="indian-gov">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="govGrid"></div>
+    </section>
+
+    <!-- Other Sites Section -->
+    <section class="other-section" id="otherSection" aria-label="Other Sites">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Design, AI &amp; References</span>
+          <h2 class="section-title"><span class="section-number">06</span> Other Sites</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="otherHint">9 web tools, media &amp; references</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="other">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="otherGrid"></div>
+    </section>
+
+    <!-- LinkedIn Section -->
+    <section class="linkedin-section" id="linkedinSection" aria-label="LinkedIn">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Network &amp; Profiles</span>
+          <h2 class="section-title"><span class="section-number">07</span> <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cloud-logo="logos/linkedin.png" alt="LinkedIn Logo" class="section-brand-logo" /> LinkedIn</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="linkedinHint">0 LinkedIn profile links &middot; 0 connected</span>
+          <div class="movies-status-filters" id="linkedinStatusFilters" role="group" aria-label="Filter LinkedIn profiles by connection status">
+            <button type="button" class="action-chip-btn movie-filter-btn is-active" data-linkedin-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="action-chip-btn movie-filter-btn" data-linkedin-filter="unconnected" aria-pressed="false">Not Connected</button>
+            <button type="button" class="action-chip-btn movie-filter-btn" data-linkedin-filter="connected" aria-pressed="false">Connected</button>
+          </div>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="linkedin" id="addLinkedinBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="linkedinGrid"></div>
+      <div class="empty-section-note" id="linkedinEmpty" hidden>
+        No links in this category yet &mdash; click + Add to add your first LinkedIn profile.
+      </div>
+    </section>
+
+    <!-- Movies Section -->
+    <section class="movies-section" id="moviesSection" aria-label="Movies">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Watchlist &amp; Streaming</span>
+          <h2 class="section-title"><span class="section-number">08</span> Movies</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="moviesHint">19 movies &middot; 0 watched</span>
+          <div class="movies-status-filters" id="moviesStatusFilters" role="group" aria-label="Filter movies by watched status">
+            <button type="button" class="action-chip-btn movie-filter-btn is-active" data-movie-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="action-chip-btn movie-filter-btn" data-movie-filter="unwatched" aria-pressed="false">Unwatched</button>
+            <button type="button" class="action-chip-btn movie-filter-btn" data-movie-filter="watched" aria-pressed="false">Watched</button>
+          </div>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="movies" id="addMovieBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="movies-toolbar-row movies-toolbar-row--end" id="moviesToolbarRow">
+        <div class="movies-toolbar-right">
+          <label class="movies-sort-wrap" for="moviesSortSelect">
+            <span class="movies-sort-label">Sort</span>
+            <select id="moviesSortSelect" class="movies-sort-select" aria-label="Sort movies">
+              <option value="az">A &rarr; Z</option>
+              <option value="za">Z &rarr; A</option>
+              <option value="unwatched-first">Unwatched First</option>
+              <option value="size-desc">Size (Largest)</option>
+              <option value="size-asc">Size (Smallest)</option>
+            </select>
+          </label>
+          <button type="button" class="action-chip-btn movie-random-btn" id="pickRandomMovieBtn" title="Pick a random unwatched movie">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            Pick Random
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="moviesGrid"></div>
+      <div class="empty-section-note" id="moviesEmpty" hidden>
+        No movies match this filter yet.
+      </div>
+    </section>
+
+    <!-- Web Series Section -->
+    <section class="web-series-section" id="webSeriesSection" aria-label="Web Series">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Shows &amp; Episodes</span>
+          <h2 class="section-title"><span class="section-number">09</span> Web Series</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="webSeriesHint">2 shows (8 parts) &middot; 0 watched</span>
+          <div class="movies-status-filters" id="webSeriesStatusFilters" role="group" aria-label="Filter web series by watched status">
+            <button type="button" class="action-chip-btn movie-filter-btn is-active" data-series-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="action-chip-btn movie-filter-btn" data-series-filter="unwatched" aria-pressed="false">Unwatched</button>
+            <button type="button" class="action-chip-btn movie-filter-btn" data-series-filter="watched" aria-pressed="false">Watched</button>
+          </div>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="web-series" id="addWebSeriesBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="movies-toolbar-row movies-toolbar-row--end" id="webSeriesToolbarRow">
+        <div class="movies-toolbar-right">
+          <label class="movies-sort-wrap" for="webSeriesSortSelect">
+            <span class="movies-sort-label">Sort</span>
+            <select id="webSeriesSortSelect" class="movies-sort-select" aria-label="Sort web series">
+              <option value="az">A &rarr; Z</option>
+              <option value="za">Z &rarr; A</option>
+              <option value="unwatched-first">Unwatched First</option>
+              <option value="most-progress">Most Progress</option>
+              <option value="size-desc">Size (Largest)</option>
+              <option value="size-asc">Size (Smallest)</option>
+            </select>
+          </label>
+          <button type="button" class="action-chip-btn movie-random-btn" id="pickRandomSeriesBtn" title="Pick a random unwatched episode or part">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            Pick Random
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="webSeriesGrid"></div>
+      <div class="empty-section-note" id="webSeriesEmpty" hidden>
+        No web series match this filter yet.
+      </div>
+    </section>
+
+    <!-- Password Vault Section -->
+    <section class="vault-section" id="vaultSection" aria-label="Passwords">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Credential Vault</span>
+          <h2 class="section-title"><span class="section-number">10</span> <span class="section-brand-logo section-brand-logo--vault" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><rect x="9" y="10" width="6" height="5" rx="1"></rect><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"></path></svg></span> Saved Passwords</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="vaultHint">Click Show to reveal or Copy to copy passwords</span>
+          <button type="button" class="action-chip-btn vault-security-btn" id="vaultSecurityBtn" aria-label="Vault Encryption and Lock">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span id="vaultSecurityBtnLabel">Encrypt</span>
+          </button>
+          <button type="button" class="action-chip-btn vault-manage-btn" id="vaultManageBtn" hidden aria-label="Manage Vault Encryption">
+            Settings
+          </button>
+          <button type="button" class="action-chip-btn action-chip-btn--edit" id="addPasswordCardBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+      <div class="vault-grid" id="passwordsGrid"></div>
+    </section>
+
+    <!-- Custom Sections Container -->
+    <div id="customSectionsContainer"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" hidden>
+      <p>No matching links or passwords found.</p>
+      <button type="button" class="reset-btn" id="resetFilterBtn">Reset search</button>
+    </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>Personal Links</span>
+      <span class="footer-sep">&bull;</span>
+      <span>Press <kbd>/</kbd> to search &middot; <kbd>M</kbd> for cyber mode</span>
+    </footer>
+  </div>
+
+  <!-- Edit Password Modal -->
+  <div class="modal-backdrop" id="editModal" hidden role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Password Editor</span>
+          <h2 class="modal-title" id="editModalTitle">Edit Password Card</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close editor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="editPasswordForm" class="modal-form">
+        <label class="field-group">
+          <span class="field-label">Card Title</span>
+          <input type="text" id="editCardTitle" class="modal-input" required />
+        </label>
+
+        <div class="modal-entries-head">
+          <span class="field-label">Accounts &amp; Passwords</span>
+          <button type="button" class="text-btn" id="addEntryBtn">+ Add Account</button>
+        </div>
+
+        <div class="modal-entries" id="editEntriesList"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="ghost-btn" id="resetCardBtn">Reset Defaults</button>
+          <div class="modal-footer-right">
+            <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
+            <button type="submit" class="save-btn">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Link Modal (All Link Sections) -->
+  <div class="modal-backdrop" id="addItemModal" hidden role="dialog" aria-modal="true" aria-labelledby="addItemModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Directory Manager</span>
+          <h2 class="modal-title" id="addItemModalTitle">Add New Link</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeAddItemModalBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="addItemForm" class="modal-form">
+        <label class="field-group">
+          <span class="field-label">Section</span>
+          <select id="addItemSectionSelect" class="modal-input">
+            <option value="university">01 &middot; Marksheets</option>
+            <option value="github">02 &middot; GitHub Sites</option>
+            <option value="learning">03 &middot; Personal Learning</option>
+            <option value="google-ai">04 &middot; Google AI &amp; Labs</option>
+            <option value="indian-gov">05 &middot; Indian Government</option>
+            <option value="other">06 &middot; Other Sites</option>
+            <option value="linkedin">07 &middot; Linkedin</option>
+            <option value="movies">08 &middot; Movies</option>
+            <option value="web-series">09 &middot; Web Series</option>
+          </select>
+        </label>
+
+        <label class="field-group" id="addItemSubcatGroup" hidden>
+          <span class="field-label">Category</span>
+          <select id="addItemSubcatSelect" class="modal-input"></select>
+        </label>
+
+        <label class="field-group" id="addItemMovieTypeGroup" hidden>
+          <span class="field-label">Type</span>
+          <select id="addItemMovieTypeSelect" class="modal-input">
+            <option value="movie">Movie</option>
+            <option value="series">Web Series</option>
+          </select>
+        </label>
+
+        <label class="field-group">
+          <span class="field-label">Name / Title</span>
+          <input
+            type="text"
+            id="addItemTitleInput"
+            class="modal-input"
+            placeholder="e.g. Meet Dholakiya or GitHub Docs"
+            required
+          />
+        </label>
+
+        <label class="field-group" id="addItemSingleUrlGroup">
+          <span class="field-label">URL / Link</span>
+          <div class="url-input-row">
+            <div class="avatar avatar--sky url-logo-preview" id="addItemLogoPreview" aria-hidden="true" title="Website logo preview">
+              <span class="avatar-initials">LK</span>
+            </div>
+            <input
+              type="text"
+              id="addItemUrlInput"
+              class="modal-input modal-input--mono"
+              placeholder="https://example.com"
+              required
+            />
+            <button type="button" class="fetch-title-btn" id="fetchMovieTitleBtn" hidden title="Auto-fetch movie name & file size (GB) from link" aria-label="Auto-fetch movie name and file size in GB from link">
+              Auto Fetch
+            </button>
+          </div>
+        </label>
+
+        <div class="title-fetch-status" id="addItemTitleFetchStatus" hidden role="status" aria-live="polite"></div>
+
+        <div class="field-group series-modal-links-group" id="addItemSeriesLinksGroup" hidden>
+          <div class="modal-entries-head">
+            <span class="field-label">Web Series Links / Parts</span>
+          </div>
+          <div class="series-modal-links" id="addSeriesLinksList"></div>
+          <button type="button" class="series-modal-add-more-btn" id="addSeriesLinkRowBottomBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add More Link
+          </button>
+        </div>
+
+        <div class="duplicate-warning" id="addItemDuplicateWarning" hidden role="alert"></div>
+
+        <div class="url-clean-note" id="addItemCleanNote" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Tracking parameters removed automatically</span>
+        </div>
+
+        <div class="field-group logo-picker-group" id="logoPickerGroup">
+          <span class="field-label">Card Logo / Avatar</span>
+          <div class="logo-mode-tabs" role="tablist" aria-label="Logo mode">
+            <button type="button" class="logo-mode-tab is-active" data-logo-mode="auto" role="tab" aria-selected="true">Auto</button>
+            <button type="button" class="logo-mode-tab" data-logo-mode="url" role="tab" aria-selected="false" aria-controls="logoPanelUrl">Image URL</button>
+            <button type="button" class="logo-mode-tab" data-logo-mode="emoji" role="tab" aria-selected="false" aria-controls="logoPanelEmoji">Emoji</button>
+            <button type="button" class="logo-mode-tab" data-logo-mode="color" role="tab" aria-selected="false" aria-controls="logoPanelColor">Color</button>
+          </div>
+
+          <div class="logo-mode-panel" id="logoPanelUrl" role="tabpanel" hidden>
+            <input
+              type="url"
+              id="customLogoUrlInput"
+              class="modal-input modal-input--mono"
+              placeholder="https://example.com/logo.png"
+              aria-label="Custom logo image URL"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="logo-mode-panel" id="logoPanelEmoji" role="tabpanel" hidden>
+            <input
+              type="text"
+              id="customLogoEmojiInput"
+              class="modal-input logo-emoji-input"
+              maxlength="8"
+              placeholder="Type or pick an emoji (e.g. 🚆)"
+              aria-label="Custom logo emoji"
+              autocomplete="off"
+            />
+            <div class="logo-emoji-presets" id="logoEmojiPresets" role="group" aria-label="Quick emojis">
+              <button type="button" class="emoji-preset-btn" data-emoji="🚆" aria-label="Train">🚆</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🎓" aria-label="Education">🎓</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🤖" aria-label="AI">🤖</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🛡️" aria-label="Security">🛡️</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="⚡" aria-label="Fast">⚡</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="💻" aria-label="Code">💻</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🏛️" aria-label="Gov">🏛️</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="📚" aria-label="Books">📚</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🎬" aria-label="Media">🎬</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="💼" aria-label="Work">💼</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🌐" aria-label="Web">🌐</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🔗" aria-label="Link">🔗</button>
+            </div>
+          </div>
+
+          <div class="logo-mode-panel" id="logoPanelColor" role="tabpanel" hidden>
+            <div class="logo-color-swatches" id="logoColorSwatches" role="radiogroup" aria-label="Avatar color"></div>
+          </div>
+        </div>
+
+        <label class="field-group">
+          <span class="field-label">Badge Label (Optional)</span>
+          <input
+            type="text"
+            id="addItemBadgeInput"
+            class="modal-input"
+            placeholder="e.g. LinkedIn, Tool, Docs"
+          />
+        </label>
+
+        <label class="field-group">
+          <span class="field-label">Description (Optional)</span>
+          <input
+            type="text"
+            id="addItemDescInput"
+            class="modal-input"
+            placeholder="Short note or subtitle"
+          />
+        </label>
+
+        <div class="field-group" id="addItemTagsGroup">
+          <span class="field-label">Tags / Sub-folder (Optional, comma-separated)</span>
+          <input
+            type="text"
+            id="addItemTagsInput"
+            class="modal-input"
+            placeholder="e.g. AI, Tools or Hindi, Thriller, 2026"
+            autocomplete="off"
+          />
+          <div class="modal-tag-presets" id="addItemTagPresets" role="group" aria-label="Quick tag suggestions"></div>
+        </div>
+
+        <div class="field-group" id="addItemSizeGroup" hidden>
+          <span class="field-label" id="addItemSizeLabel">File Size (GB, Optional)</span>
+          <div class="size-input-row">
+            <input
+              type="text"
+              id="addItemSizeInput"
+              class="modal-input modal-input--mono"
+              inputmode="decimal"
+              placeholder="e.g. 2.4 or 850 MB"
+              autocomplete="off"
+              aria-describedby="addItemSizeHint"
+            />
+            <span class="size-input-unit" aria-hidden="true">GB</span>
+          </div>
+          <span class="size-input-hint" id="addItemSizeHint" hidden></span>
+          <div class="series-part-sizes-wrap" id="addItemStaticSeriesSizesWrap" hidden>
+            <span class="field-label">Per-Part Size (GB, Optional)</span>
+            <div class="series-part-sizes-list" id="addItemStaticSeriesSizesList"></div>
+          </div>
+        </div>
+
+        <div class="field-group" id="addItemPosterGroup" hidden>
+          <span class="field-label">Poster / Thumbnail URL (Optional)</span>
+          <div class="poster-input-row">
+            <div class="poster-mini-preview" id="addItemPosterPreview" aria-hidden="true">
+              <span>No Poster</span>
+            </div>
+            <input
+              type="url"
+              id="addItemPosterInput"
+              class="modal-input modal-input--mono"
+              placeholder="https://example.com/poster.jpg"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <span class="section-hint" id="addItemStorageHint">Synced across devices when Cloud Sync is active</span>
+          <div class="modal-footer-right">
+            <button type="button" class="secondary-btn" id="cancelAddItemModalBtn">Cancel</button>
+            <button type="submit" class="save-btn" id="addItemSubmitBtn">Add Entry</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR Code Share Modal -->
+  <div class="modal-backdrop" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card modal-card--compact qr-modal-card">
+      <div class="modal-header qr-modal-header">
+        <div class="qr-header-row">
+          <div class="avatar avatar--university qr-header-avatar" id="qrHeaderAvatar" aria-hidden="true"></div>
+          <div class="qr-header-meta">
+            <span class="section-eyebrow qr-eyebrow">Scan &amp; Open on Phone</span>
+            <h2 class="modal-title" id="qrModalTitle">Link QR Code</h2>
+            <span class="qr-domain-pill" id="qrDomainPill" hidden>
+              <span class="qr-domain-dot" aria-hidden="true"></span>
+              <span id="qrDomainText"></span>
+            </span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="closeQrModalBtn" aria-label="Close QR modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="qr-modal-body">
+        <div class="qr-stage" id="qrStage">
+          <div class="qr-ambient-glow" aria-hidden="true"></div>
+          <span class="qr-corner qr-corner--tl" aria-hidden="true"></span>
+          <span class="qr-corner qr-corner--tr" aria-hidden="true"></span>
+          <span class="qr-corner qr-corner--bl" aria-hidden="true"></span>
+          <span class="qr-corner qr-corner--br" aria-hidden="true"></span>
+          <div class="qr-frame" id="qrFrame"></div>
+          <div class="qr-scan-line" aria-hidden="true"></div>
+          <div class="qr-stage-status">
+            <span class="qr-status-pulse" aria-hidden="true"></span>
+            <span>Ready to Scan</span>
+          </div>
+        </div>
+
+        <div class="qr-pass-divider" aria-hidden="true"></div>
+
+        <button type="button" class="qr-url-preview" id="qrUrlPreview" title="Click to copy link">
+          <span class="qr-url-badge" id="qrUrlProtocol">HTTPS</span>
+          <span class="qr-url-text" id="qrUrlText"></span>
+          <svg class="qr-url-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-footer qr-modal-footer">
+        <button type="button" class="secondary-btn qr-action-btn" id="copyQrUrlBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+          Copy Link
+        </button>
+        <div class="modal-footer-right">
+          <button type="button" class="secondary-btn qr-action-btn" id="shareFromQrBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            Share
+          </button>
+          <button type="button" class="secondary-btn qr-action-btn" id="downloadQrBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download QR
+          </button>
+          <button type="button" class="save-btn qr-action-btn" id="doneQrModalBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Direct Share Modal -->
+  <div class="modal-backdrop" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card modal-card--compact share-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Direct Share &middot; Clean URL</span>
+          <h2 class="modal-title" id="shareModalTitle">Share Link</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeShareModalBtn" aria-label="Close share modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="share-modal-body">
+        <button type="button" class="share-url-box" id="shareUrlCopyBtn" title="Click to copy clean URL">
+          <span class="qr-url-badge">CLEAN</span>
+          <span class="share-url-text" id="shareUrlText"></span>
+          <svg class="qr-url-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+        </button>
+
+        <div class="share-platforms-grid" id="sharePlatformsGrid">
+          <button type="button" class="share-platform-btn share-platform-btn--whatsapp" data-share-platform="whatsapp">
+            <span class="share-platform-icon" aria-hidden="true">WA</span>
+            <span>WhatsApp</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--instagram" data-share-platform="instagram">
+            <span class="share-platform-icon" aria-hidden="true">IG</span>
+            <span>Instagram</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--linkedin" data-share-platform="linkedin">
+            <span class="share-platform-icon" aria-hidden="true">in</span>
+            <span>LinkedIn</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--telegram" data-share-platform="telegram">
+            <span class="share-platform-icon" aria-hidden="true">TG</span>
+            <span>Telegram</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--x" data-share-platform="x">
+            <span class="share-platform-icon" aria-hidden="true">X</span>
+            <span>X / Twitter</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--email" data-share-platform="email">
+            <span class="share-platform-icon" aria-hidden="true">@</span>
+            <span>Email</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--copy" data-share-platform="copy-msg">
+            <span class="share-platform-icon" aria-hidden="true">CP</span>
+            <span>Copy Msg</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--native" data-share-platform="native" id="shareNativeBtn" hidden>
+            <span class="share-platform-icon" aria-hidden="true">↗</span>
+            <span>More Apps</span>
+          </button>
+        </div>
+
+        <p class="share-hint">Instagram copies the message + clean link and opens Instagram so you can paste into DM/Bio.</p>
+      </div>
+
+      <div class="modal-footer">
+        <span class="section-hint" id="shareTrackingHint">Tracking params automatically stripped</span>
+        <div class="modal-footer-right">
+          <button type="button" class="save-btn" id="doneShareModalBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Note View Modal -->
+  <div class="modal-backdrop" id="noteViewModal" hidden role="dialog" aria-modal="true" aria-labelledby="noteViewTitle">
+    <div class="modal-card note-view-modal-card">
+      <div class="modal-header">
+        <div class="note-view-head-wrap">
+          <div>
+            <span class="section-eyebrow">Quick Note &middot; Full View</span>
+            <h2 class="modal-title" id="noteViewTitle">Note Details</h2>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="closeNoteViewModalBtn" aria-label="Close note view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="note-view-meta">
+        <span class="badge note-view-status" id="noteViewStatus">Pending</span>
+        <span class="section-hint" id="noteViewLength"></span>
+      </div>
+
+      <div class="note-view-body" id="noteViewBody"></div>
+
+      <div class="modal-footer note-view-footer">
+        <div class="note-view-actions-left">
+          <button type="button" class="secondary-btn" id="toggleDoneNoteViewBtn">Mark Done</button>
+          <button type="button" class="secondary-btn" id="copyNoteViewBtn">Copy</button>
+          <button type="button" class="secondary-btn" id="editNoteViewBtn">Edit</button>
+          <button type="button" class="secondary-btn note-dl-btn" id="downloadSingleNoteTxtBtn" title="Download this note as .txt">.txt</button>
+          <button type="button" class="secondary-btn note-dl-btn" id="downloadSingleNoteDocxBtn" title="Download this note as .docx">.docx</button>
+        </div>
+        <div class="modal-footer-right">
+          <button type="button" class="save-btn" id="doneNoteViewModalBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <div class="modal-backdrop cmd-palette-backdrop" id="commandPaletteModal" hidden role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-palette-card">
+      <div class="cmd-search-row">
+        <svg class="cmd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="text"
+          id="cmdPaletteInput"
+          class="cmd-search-input"
+          placeholder="Type a command, section, theme, link, or note..."
+          aria-label="Search commands, sections, links, and notes"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="cmd-esc-btn" id="closeCmdPaletteBtn" aria-label="Close command palette">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdPaletteResults" role="listbox" aria-label="Command palette results"></div>
+      <div class="cmd-footer">
+        <div class="cmd-hints">
+          <span><kbd>&uarr;&darr;</kbd> Navigate</span>
+          <span><kbd>&crarr;</kbd> Execute</span>
+          <span><kbd>Esc</kbd> Close</span>
+        </div>
+        <span class="cmd-result-count" id="cmdPaletteCount">0 items</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wallpaper & Matrix Rain Settings Modal -->
+  <div class="modal-backdrop" id="visualSettingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="visualSettingsTitle">
+    <div class="modal-card visual-settings-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Atmosphere &amp; Battery Saver</span>
+          <h2 class="modal-title" id="visualSettingsTitle">Wallpaper &amp; Matrix Rain</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeVisualSettingsBtn" aria-label="Close visual settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="visual-settings-body">
+        <!-- Matrix Rain Block -->
+        <div class="vs-block">
+          <div class="vs-block-head">
+            <div>
+              <h3 class="vs-block-title">Matrix Number Rain</h3>
+              <p class="vs-block-desc">Turn off for distraction-free focus &amp; better battery life.</p>
+            </div>
+            <label class="vs-switch" aria-label="Toggle Matrix Rain">
+              <input type="checkbox" id="matrixToggleInput" checked />
+              <span class="vs-slider"></span>
+            </label>
+          </div>
+
+          <div class="vs-control-row">
+            <span class="vs-label">Speed</span>
+            <div class="vs-segmented" id="matrixSpeedGroup" role="group" aria-label="Matrix rain speed">
+              <button type="button" class="vs-seg-btn" data-matrix-speed="slow">Slow</button>
+              <button type="button" class="vs-seg-btn is-active" data-matrix-speed="normal">Normal</button>
+              <button type="button" class="vs-seg-btn" data-matrix-speed="fast">Fast</button>
+              <button type="button" class="vs-seg-btn" data-matrix-speed="ultra">Ultra</button>
+            </div>
+          </div>
+
+          <div class="vs-control-row">
+            <label class="vs-label" for="matrixOpacityInput">Rain Opacity</label>
+            <div class="vs-range-wrap">
+              <input type="range" id="matrixOpacityInput" class="vs-range" min="10" max="100" step="5" value="52" />
+              <span class="vs-range-value" id="matrixOpacityVal">52%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Wallpaper Block -->
+        <div class="vs-block">
+          <div class="vs-block-head">
+            <div>
+              <h3 class="vs-block-title">Custom Wallpaper</h3>
+              <p class="vs-block-desc">Pick a built-in cyber backdrop, paste an image URL, or upload one.</p>
+            </div>
+          </div>
+
+          <div class="vs-presets-grid" id="wallpaperPresetsGrid" role="group" aria-label="Wallpaper presets">
+            <button type="button" class="vs-preset-btn is-active" data-wp-preset="default">
+              <span class="vs-preset-swatch vs-swatch--default"></span>
+              <span>Default</span>
+            </button>
+            <button type="button" class="vs-preset-btn" data-wp-preset="horizon">
+              <span class="vs-preset-swatch vs-swatch--horizon"></span>
+              <span>Horizon</span>
+            </button>
+            <button type="button" class="vs-preset-btn" data-wp-preset="aurora">
+              <span class="vs-preset-swatch vs-swatch--aurora"></span>
+              <span>Aurora</span>
+            </button>
+            <button type="button" class="vs-preset-btn" data-wp-preset="carbon">
+              <span class="vs-preset-swatch vs-swatch--carbon"></span>
+              <span>Carbon</span>
+            </button>
+            <button type="button" class="vs-preset-btn" data-wp-preset="synth">
+              <span class="vs-preset-swatch vs-swatch--synth"></span>
+              <span>Synthwave</span>
+            </button>
+            <button type="button" class="vs-preset-btn" data-wp-preset="minimal">
+              <span class="vs-preset-swatch vs-swatch--minimal"></span>
+              <span>Minimal</span>
+            </button>
+          </div>
+
+          <div class="vs-url-row">
+            <input
+              type="url"
+              id="wallpaperUrlInput"
+              class="modal-input"
+              placeholder="https://example.com/wallpaper.jpg"
+              aria-label="Custom wallpaper image URL"
+              autocomplete="off"
+            />
+            <button type="button" class="secondary-btn" id="applyWallpaperUrlBtn">Apply</button>
+          </div>
+
+          <div class="vs-upload-row">
+            <label class="secondary-btn vs-upload-btn" for="wallpaperFileInput">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              Upload Image
+            </label>
+            <input type="file" id="wallpaperFileInput" class="sr-only" accept="image/png,image/jpeg,image/webp,image/gif" />
+            <button type="button" class="ghost-btn" id="clearWallpaperBtn">Clear Custom</button>
+          </div>
+
+          <div class="vs-control-row">
+            <label class="vs-label" for="wallpaperBlurInput">Backdrop Blur</label>
+            <div class="vs-range-wrap">
+              <input type="range" id="wallpaperBlurInput" class="vs-range" min="0" max="24" step="1" value="0" />
+              <span class="vs-range-value" id="wallpaperBlurVal">0px</span>
+            </div>
+          </div>
+
+          <div class="vs-control-row">
+            <label class="vs-label" for="wallpaperDimInput">Dark Overlay</label>
+            <div class="vs-range-wrap">
+              <input type="range" id="wallpaperDimInput" class="vs-range" min="0" max="85" step="5" value="45" />
+              <span class="vs-range-value" id="wallpaperDimVal">45%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="ghost-btn" id="resetVisualSettingsBtn">Reset Defaults</button>
+        <div class="modal-footer-right">
+          <button type="button" class="save-btn" id="doneVisualSettingsBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Direct File Auto-Save Modal -->
+  <div class="modal-backdrop" id="fileSyncModal" hidden role="dialog" aria-modal="true" aria-labelledby="fileSyncTitle">
+    <div class="modal-card visual-settings-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Direct Disk Persistence</span>
+          <h2 class="modal-title" id="fileSyncTitle">Auto-Save to File</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeFileSyncModalBtn" aria-label="Close file sync settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="visual-settings-body">
+        <div class="vs-block">
+          <div class="fs-status-row">
+            <div class="fs-status-main">
+              <span class="file-sync-dot file-sync-dot--lg" id="fsStatusDot" aria-hidden="true"></span>
+              <div>
+                <div class="fs-status-title" id="fsStatusTitle">Not connected to a local file</div>
+                <div class="fs-status-sub" id="fsStatusSub">Connect index.html or a .json file so every add, edit &amp; delete saves automatically.</div>
+              </div>
+            </div>
+          </div>
+          <p class="fs-support-note" id="fsSupportNote" hidden>
+            Your browser doesn&rsquo;t support direct auto-save (use Chrome or Edge). You can still use Download / Import below.
+          </p>
+          <label class="fs-check-row">
+            <input type="checkbox" id="fsAutoSaveToggle" checked />
+            <span>Auto-save every change (links, sections, notes, passwords, pins &amp; theme prefs)</span>
+          </label>
+        </div>
+
+        <div class="vs-block">
+          <h3 class="vs-block-title">1. Connect Local File (Auto-Save)</h3>
+          <p class="vs-block-desc">Pick your file once &mdash; all future changes write directly into it.</p>
+          <div class="fs-actions-grid">
+            <button type="button" class="save-btn fs-action-btn" id="fsConnectHtmlBtn">
+              Connect index.html
+            </button>
+            <button type="button" class="secondary-btn fs-action-btn" id="fsCreateJsonBtn">
+              New data.json
+            </button>
+            <button type="button" class="secondary-btn fs-action-btn" id="fsOpenJsonBtn">
+              Open data.json
+            </button>
+            <button type="button" class="secondary-btn fs-action-btn" id="fsReconnectBtn" hidden>
+              Reconnect Saved File
+            </button>
+          </div>
+          <div class="fs-inline-actions" id="fsConnectedActions" hidden>
+            <button type="button" class="secondary-btn" id="fsSaveNowBtn">Save Now</button>
+            <button type="button" class="secondary-btn" id="fsLoadFromFileBtn">Load from File</button>
+            <button type="button" class="ghost-btn" id="fsDisconnectBtn">Disconnect</button>
+          </div>
+        </div>
+
+        <div class="vs-block">
+          <h3 class="vs-block-title">2. One-Click Backup / Restore (All Browsers)</h3>
+          <p class="vs-block-desc">Works everywhere, including mobile &amp; Firefox. Passwords are saved in plain JSON &mdash; keep this file private.</p>
+          <div class="fs-inline-actions">
+            <button type="button" class="secondary-btn" id="fsDownloadHtmlBtn">Download index.html</button>
+            <button type="button" class="secondary-btn" id="fsDownloadJsonBtn">Download JSON</button>
+            <label class="secondary-btn vs-upload-btn" for="fsImportJsonInput">Import JSON</label>
+            <input type="file" id="fsImportJsonInput" class="sr-only" accept="application/json,.json" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="section-hint" id="fsLastSavedText">Not saved to file yet</span>
+        <div class="modal-footer-right">
+          <button type="button" class="save-btn" id="doneFileSyncModalBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vault Encryption / Lock Modal -->
+  <div class="modal-backdrop" id="vaultSecurityModal" hidden role="dialog" aria-modal="true" aria-labelledby="vaultSecurityTitle">
+    <div class="modal-card vault-security-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">AES-256-GCM Client-Side Encryption</span>
+          <h2 class="modal-title" id="vaultSecurityTitle">Encrypt Password Vault</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeVaultSecurityModalBtn" aria-label="Close vault encryption modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form class="modal-form" id="vaultSecurityForm">
+        <p class="vs-block-desc" id="vaultSecurityDesc">
+          Protect all saved passwords with a master passphrase (PBKDF2 310,000 iterations + AES-256-GCM). Only encrypted ciphertext is stored in localStorage &amp; Firebase.
+        </p>
+
+        <label class="field-group" id="vaultCurrentPassGroup" hidden>
+          <span class="field-label">Current Master Passphrase</span>
+          <input
+            type="password"
+            id="vaultCurrentPassInput"
+            class="modal-input"
+            placeholder="Enter current passphrase"
+            autocomplete="current-password"
+          />
+        </label>
+
+        <label class="field-group" id="vaultNewPassGroup">
+          <span class="field-label" id="vaultNewPassLabel">Master Passphrase</span>
+          <input
+            type="password"
+            id="vaultNewPassInput"
+            class="modal-input"
+            placeholder="Minimum 6 characters"
+            autocomplete="new-password"
+          />
+        </label>
+
+        <label class="field-group" id="vaultConfirmPassGroup">
+          <span class="field-label">Confirm Passphrase</span>
+          <input
+            type="password"
+            id="vaultConfirmPassInput"
+            class="modal-input"
+            placeholder="Re-enter master passphrase"
+            autocomplete="new-password"
+          />
+        </label>
+
+        <p class="vault-warning-note" id="vaultWarningNote">
+          If you forget your master passphrase, encrypted passwords cannot be recovered. Keep a safe copy.
+        </p>
+
+        <div class="modal-footer">
+          <button type="button" class="ghost-btn danger-ghost-btn" id="vaultDisableEncBtn" hidden>Disable Encryption</button>
+          <div class="modal-footer-right">
+            <button type="button" class="secondary-btn" id="cancelVaultSecurityBtn">Cancel</button>
+            <button type="submit" class="save-btn" id="vaultSecuritySubmitBtn">Enable Encryption</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Weather Modal -->
+  <div class="modal-backdrop" id="weatherModal" hidden role="dialog" aria-modal="true" aria-labelledby="weatherModalTitle">
+    <div class="modal-card weather-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Open-Meteo &middot; Live Weather</span>
+          <h2 class="modal-title" id="weatherModalTitle">Local Weather</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeWeatherModalBtn" aria-label="Close weather modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="weather-modal-body">
+        <div class="weather-hero-card">
+          <div class="weather-hero-left">
+            <div class="weather-hero-icon" id="weatherHeroIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="weather-hero-temp" id="weatherHeroTemp">--°C</div>
+              <div class="weather-hero-cond" id="weatherHeroCond">Loading forecast...</div>
+              <div class="weather-hero-meta" id="weatherHeroMeta">Detecting local location...</div>
+            </div>
+          </div>
+          <div class="weather-hero-actions">
+            <button type="button" class="weather-unit-btn" id="weatherUnitToggleBtn" title="Switch temperature unit">°C</button>
+            <button type="button" class="weather-refresh-btn" id="weatherRefreshBtn" aria-label="Refresh weather" title="Refresh weather">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="weather-rain-banner" id="weatherRainBanner" role="status" aria-live="polite">
+          <span class="weather-rain-dot" aria-hidden="true"></span>
+          <span id="weatherRainText">Checking precipitation &amp; rain alerts...</span>
+        </div>
+
+        <div class="weather-stats-grid">
+          <div class="weather-stat-box">
+            <span class="weather-stat-label">Feels Like</span>
+            <span class="weather-stat-val" id="weatherStatFeels">--°</span>
+          </div>
+          <div class="weather-stat-box">
+            <span class="weather-stat-label">Humidity</span>
+            <span class="weather-stat-val" id="weatherStatHumidity">--%</span>
+          </div>
+          <div class="weather-stat-box">
+            <span class="weather-stat-label">Wind</span>
+            <span class="weather-stat-val" id="weatherStatWind">-- km/h</span>
+          </div>
+          <div class="weather-stat-box">
+            <span class="weather-stat-label">Rain (6h)</span>
+            <span class="weather-stat-val" id="weatherStatRain">--%</span>
+          </div>
+        </div>
+
+        <div class="weather-hourly-wrap">
+          <div class="weather-subhead">
+            <span class="field-label">Next 12 Hours</span>
+            <span class="weather-updated-text" id="weatherUpdatedText">Waiting for update</span>
+          </div>
+          <div class="weather-hourly-strip" id="weatherHourlyStrip"></div>
+        </div>
+
+        <div class="weather-location-block">
+          <div class="weather-subhead">
+            <span class="field-label">Change City</span>
+            <button type="button" class="action-chip-btn action-chip-btn--edit weather-geo-btn" id="weatherUseGeoBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                <circle cx="12" cy="12" r="7"></circle>
+              </svg>
+              Use My Location
+            </button>
+          </div>
+          <form class="weather-search-form" id="weatherCitySearchForm">
+            <input
+              type="search"
+              id="weatherCityInput"
+              class="modal-input"
+              placeholder="Search city (e.g. Rajkot, Ahmedabad, Mumbai)"
+              autocomplete="off"
+              aria-label="Search city for weather"
+            />
+            <button type="submit" class="save-btn weather-search-btn" id="weatherCitySearchBtn">Search</button>
+          </form>
+          <div class="weather-city-status" id="weatherCityStatus" hidden></div>
+          <div class="weather-city-results" id="weatherCityResults" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Copied to clipboard</span>
+    <button type="button" class="toast-undo-btn" id="toastUndoBtn" hidden>Undo</button>
+  </div>
+
+  <script type="application/json" id="personalLinksEmbeddedData">{}</script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="sync-config.js?v=26"></script>
+  <script src="script.js?v=26"></script>
+</body>
+</html>

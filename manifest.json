@@ -1,0 +1,12 @@
+{
+  "name": "Personal Links",
+  "short_name": "Personal Links",
+  "description": "Quick-access dashboard for marksheets, curated sites, LinkedIn profiles, notes, and saved passwords.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08080a",
+  "theme_color": "#f5b041",
+  "icons": []
+}
